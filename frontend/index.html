@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snap3D</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header>
+  <h1>Snap3D</h1>
+  <span id="engine" class="muted"></span>
+</header>
+
+<main>
+  <aside>
+    <label id="drop" class="drop">
+      <input id="file" type="file" accept="image/*" capture="environment" hidden>
+      <strong>Take or drop a photo</strong>
+      <span class="muted">One clear object per photo gives the best models</span>
+    </label>
+    <h2>Recent scans</h2>
+    <ul id="history"></ul>
+  </aside>
+
+  <section id="scan" hidden>
+    <div class="photo-wrap">
+      <img id="photo" alt="Uploaded photo">
+      <div id="boxes"></div>
+    </div>
+    <p id="scan-status" class="muted"></p>
+    <div id="objects"></div>
+  </section>
+
+  <section id="viewer-panel" hidden>
+    <div class="viewer-head">
+      <h2 id="viewer-title">Model</h2>
+      <label class="muted"><input id="spin" type="checkbox" checked> Turntable</label>
+      <label class="muted"><input id="wire" type="checkbox"> Wireframe</label>
+      <label class="muted" id="bones-toggle" hidden><input id="bones" type="checkbox"> Bones</label>
+    </div>
+    <div class="viewer-head" id="anim-bar" hidden>
+      <span class="muted">Animation</span>
+      <span id="clips" class="clips"></span>
+      <span id="rig-info" class="muted small"></span>
+    </div>
+    <div id="viewer"></div>
+    <div class="downloads" id="downloads"></div>
+    <p class="muted small">In Blender: File → Import → glTF 2.0 (.glb) or FBX. Rigged files carry the
+      skeleton and each animation as a separate action (see the Action Editor / NLA).</p>
+  </section>
+
+  <section id="empty" class="empty">
+    <p>Upload a photo to find objects and turn them into 3D models.</p>
+  </section>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

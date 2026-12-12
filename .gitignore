@@ -1,0 +1,6 @@
+data/
+*.pt
+.venv/
+__pycache__/
+demo/
+snap3d.zip

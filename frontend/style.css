@@ -1,0 +1,58 @@
+:root {
+  --bg: #f6f6f4; --panel: #fff; --ink: #1d1d1b; --muted: #6b6b66; --line: #e2e2dc;
+  --accent: #2f6fdf; --ok: #2e8b57; --bad: #c0392b;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #161615; --panel: #1f1f1d; --ink: #ececea; --muted: #9a9a94; --line: #33332f; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); }
+header { display: flex; align-items: baseline; gap: 1rem; padding: .9rem 1.5rem; border-bottom: 1px solid var(--line); }
+h1 { font-size: 1.15rem; margin: 0; }
+h2 { font-size: .95rem; margin: 0 0 .6rem; }
+.muted { color: var(--muted); font-size: .85rem; }
+.small { font-size: .78rem; }
+main { display: grid; grid-template-columns: 260px 1fr 1.2fr; gap: 1.25rem; padding: 1.25rem 1.5rem; align-items: start; }
+@media (max-width: 1000px) { main { grid-template-columns: 1fr; } }
+aside, section { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; }
+.empty { grid-column: span 2; color: var(--muted); }
+.drop { display: flex; flex-direction: column; gap: .35rem; padding: 1.2rem; border: 2px dashed var(--line);
+        border-radius: 8px; cursor: pointer; margin-bottom: 1.2rem; text-align: center; }
+.drop.over, .drop:hover { border-color: var(--accent); }
+#history { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+#history li { display: flex; gap: .6rem; align-items: center; cursor: pointer; padding: .3rem; border-radius: 6px; }
+#history li:hover, #history li.active { background: var(--bg); }
+#history img { width: 44px; height: 44px; object-fit: cover; border-radius: 4px; }
+.photo-wrap { position: relative; }
+#photo { width: 100%; display: block; border-radius: 6px; }
+.box { position: absolute; border: 2px solid var(--accent); border-radius: 3px; pointer-events: none; }
+.box span { position: absolute; top: -1.35rem; left: -2px; background: var(--accent); color: #fff;
+            font-size: .72rem; padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+#objects { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: .75rem; margin-top: .75rem; }
+.obj { border: 1px solid var(--line); border-radius: 8px; padding: .5rem; display: grid; gap: .4rem; }
+.obj.selected { border-color: var(--accent); }
+.obj img { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 4px;
+           background: repeating-conic-gradient(var(--line) 0 25%, transparent 0 50%) 0 0 / 16px 16px; }
+.obj .row { display: flex; justify-content: space-between; align-items: center; gap: .4rem; }
+.status { font-size: .75rem; color: var(--muted); }
+.status.done { color: var(--ok); } .status.failed { color: var(--bad); }
+button, .button { font: inherit; font-size: .85rem; border: 0; border-radius: 6px; padding: .4rem .7rem;
+                  background: var(--accent); color: #fff; cursor: pointer; text-decoration: none; }
+button:disabled { opacity: .5; cursor: default; }
+button.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.viewer-head { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: .6rem; }
+.viewer-head h2 { margin: 0; flex: 1; }
+#viewer { width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #2a2a28; }
+.error { color: var(--bad); font-size: .8rem; }
+#viewer-panel { position: sticky; top: 1rem; }
+.rig { display: flex; gap: .3rem; align-items: center; border-top: 1px solid var(--line); padding-top: .4rem; }
+.rig select { flex: 1; min-width: 0; font: inherit; font-size: .78rem; padding: .3rem; border-radius: 6px;
+              border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+.clips { display: flex; gap: .3rem; flex-wrap: wrap; }
+.clips button.on { background: var(--ink); color: var(--panel); }
+.downloads { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .7rem; }
+.badge { font-size: .7rem; background: var(--ok); color: #fff; border-radius: 4px; padding: 0 4px; }
+.obj { min-width: 0; }
+.obj .row { flex-wrap: wrap; }
+.rig button { flex: none; }

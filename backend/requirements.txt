@@ -1,0 +1,11 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+pillow>=10
+numpy>=1.26
+scipy>=1.11
+trimesh>=4.0
+# Multi-object detection (SNAP3D_SEGMENTER=yolo). Installs PyTorch.
+ultralytics>=8.3
+# Optional: better single-object background removal
+# rembg[cpu]>=2.0.50
