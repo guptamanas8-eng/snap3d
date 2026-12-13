@@ -19,6 +19,17 @@ a link ending in `trycloudflare.com`. Open it and take a photo. For real 3D shap
 in step 1 (experimental). Free Colab sessions stop after a few hours, and the link
 changes every time. Tick *Save to Drive* to keep your models.
 
+### A fixed link instead of a new random one each time
+
+You need a Cloudflare account and a domain name on Cloudflare. The address only works
+while the notebook is running.
+1. In the Cloudflare dashboard open **Zero Trust → Networks → Tunnels → Create a tunnel**,
+   pick **Cloudflared**, name it `snap3d`, and copy the token (the long text after `--token`).
+2. Add a **public hostname**, e.g. `snap3d` on your domain, with service type **HTTP** and URL `127.0.0.1:8000`.
+3. In Colab, open **Secrets** (key icon), add `CLOUDFLARE_TUNNEL_TOKEN` with the token,
+   and turn on **Notebook access**.
+4. In step 1 of the notebook set **FIXED_URL** to your address, e.g. `https://snap3d.example.com`, and run all.
+
 ## Quick start (any computer, no GPU)
 
 ```bash
