@@ -37,7 +37,13 @@ def _detect_loop():
             store.update(scan_id, lambda s: s.update(status="ready", objects=objects))
         except Exception as e:
             traceback.print_exc()
-            store.update(scan_id, lambda s: s.update(status="failed", error=str(e)))
+            store.update(scan_id, lambda s: s.update(status="failed", error=short_error(e)))
+
+
+def short_error(e: Exception, limit: int = 300) -> str:
+    """One readable line for the web page; the full traceback is in the server log."""
+    msg = " ".join(str(e).split()) or type(e).__name__
+    return msg if len(msg) <= limit else msg[:limit] + "… (full error in the server log)"
 
 
 RIG_RESET = {"rig_status": None, "rig_type": None, "rig_error": None, "rig_info": None}
@@ -71,7 +77,7 @@ def _generate_loop():
                      generator=get_generator().name)
         except Exception as e:
             traceback.print_exc()
-            _set_obj(scan_id, obj_id, status="failed", error=str(e))
+            _set_obj(scan_id, obj_id, status="failed", error=short_error(e))
 
 
 def _rig_loop():
@@ -87,7 +93,7 @@ def _rig_loop():
             _set_obj(scan_id, obj_id, rig_status="done", rig_info=info)
         except Exception as e:
             traceback.print_exc()
-            _set_obj(scan_id, obj_id, rig_status="failed", rig_error=str(e))
+            _set_obj(scan_id, obj_id, rig_status="failed", rig_error=short_error(e))
 
 
 def start():
